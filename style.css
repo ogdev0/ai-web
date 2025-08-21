@@ -1,0 +1,209 @@
+/* =========
+   ProjectTakker — EPIC Roblox UI Portfolio
+   ========= */
+:root{
+  --bg: #07080c;
+  --bg-2:#0d1017;
+  --panel:#0f1420;
+  --ink:#e9f0ff;
+  --muted:#93a0be;
+  --brand:#7b5bff;
+  --brand-2:#19e1ff;
+  --accent:#30e6a6;
+  --danger:#ff5d6c;
+  --glass: rgba(123,91,255,.1);
+  --stroke: rgba(255,255,255,.08);
+  --radius-xl: 26px;
+  --radius: 16px;
+  --shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+:root.light{
+  --bg:#f6f8ff;
+  --bg-2:#ffffff;
+  --panel:#eef2ff;
+  --ink:#0b1020;
+  --muted:#445173;
+  --brand:#5f43ff;
+  --brand-2:#0ec7ec;
+  --glass: rgba(95,67,255,.15);
+  --stroke: rgba(0,0,0,.08);
+  --shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--ink);
+  background:
+    radial-gradient(1000px 600px at 90% -10%, rgba(123,91,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 0%, rgba(25,225,255,.14), transparent 60%),
+    var(--bg);
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%;border-radius:12px}
+.wrap{width:min(1200px, 92vw); margin-inline:auto}
+.sr-only{position:absolute!important;left:-9999px}
+
+/* Background FX */
+#stars{position:fixed; inset:0; z-index:-2}
+.bg-grid{
+  position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:
+    linear-gradient(transparent 95%, rgba(255,255,255,.06) 95%) 0 0/ 100% 22px,
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,.06) 95%) 0 0/ 22px 100%;
+  mask: radial-gradient(60% 60% at 50% 0%, rgba(0,0,0,.8), transparent 80%);
+  opacity:.25;
+}
+
+/* Nav */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(to bottom, rgba(7,8,12,.9), rgba(7,8,12,.6), transparent);
+  backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--stroke);
+}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.brand{display:flex; align-items:center; gap:10px; font-family:'Chakra Petch', Inter, sans-serif; font-weight:700; letter-spacing:.4px}
+.logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+  background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2), var(--brand));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 20px rgba(123,91,255,.45);
+}
+.brand-text{font-size:18px}
+.navlinks{display:flex; gap:16px; align-items:center}
+.navlinks a{padding:8px 12px;border-radius:12px;border:1px solid transparent}
+.navlinks a:hover{border-color:var(--stroke); background:var(--glass)}
+.cta{border:1px solid var(--stroke); padding:8px 14px; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.06), transparent)}
+.theme{border:1px solid var(--stroke); background:var(--panel); color:var(--ink); padding:8px 12px; border-radius:12px; cursor:pointer}
+
+/* Hero */
+.hero{position:relative; padding:90px 0 40px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px; padding:8px 12px;
+  border-radius:999px; border:1px solid var(--stroke); background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);
+  font-family:'Chakra Petch', Inter, sans-serif; letter-spacing:.5px; font-weight:600;
+}
+.h1{
+  font-family:'Chakra Petch', Inter, sans-serif;
+  font-size: clamp(44px, 7vw, 96px); line-height:1.02; letter-spacing:.02em; margin:16px 0 10px;
+  text-shadow: 0 10px 40px rgba(123,91,255,.35);
+}
+.glitch{
+  position:relative; display:inline-block;
+  text-shadow: 0 0 0 var(--ink);
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text); position:absolute; left:0; top:0; filter:blur(.5px);
+}
+.glitch::before{transform:translate(2px,0); color:var(--brand)}
+.glitch::after{transform:translate(-2px,0); color:var(--brand-2)}
+.lead{max-width:70ch; color:var(--muted); font-size:clamp(18px,2.4vw,22px)}
+.hero-cta{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:16px; border:1px solid var(--stroke); background:var(--panel); box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.small{padding:10px 12px; border-radius:10px}
+.hero-stats{display:flex; gap:18px; margin-top:22px; flex-wrap:wrap}
+.stat{background:linear-gradient(180deg, rgba(255,255,255,.06), transparent); border:1px solid var(--stroke); padding:14px 16px; border-radius:14px}
+.stat span{font-weight:800; font-size:22px}
+.stat small{display:block; color:var(--muted)}
+
+/* Hero orbs */
+.hero-showcase{position:absolute; inset:0; pointer-events:none}
+.orbit{position:absolute; right:5%; top:10%; width:420px; height:420px; filter: blur(8px) saturate(140%)}
+.orb{position:absolute; width:140px; height:140px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), rgba(255,255,255,.2) 40%, transparent 60%),
+              radial-gradient(circle at 70% 70%, var(--brand-2), transparent 60%);
+  mix-blend-mode: screen; opacity:.8; animation: float 9s ease-in-out infinite;
+}
+.orb-a{left:30%; top:10%}
+.orb-b{left:60%; top:40%; animation-duration:11s}
+.orb-c{left:10%; top:55%; animation-duration:13s}
+@keyframes float{50%{transform:translateY(-14px) translateX(6px)}}
+
+/* Sections */
+.section{padding:70px 0}
+.section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.h2{font-family:'Chakra Petch', Inter, sans-serif; font-size: clamp(28px, 4vw, 48px); margin:0}
+.muted{color:var(--muted)}
+
+/* Work Grid */
+.work-grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px; margin-top:24px}
+.card{
+  grid-column: span 6; position:relative; overflow:hidden; border-radius:var(--radius-xl);
+  border:1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.card:hover{transform: translateY(-6px); box-shadow: 0 40px 100px rgba(0,0,0,.55); border-color: rgba(123,91,255,.35)}
+.card .thumb{aspect-ratio: 16/10; background: radial-gradient(600px 300px at 80% 10%, rgba(123,91,255,.3), transparent), linear-gradient(120deg, #10151c, #0b0f14)}
+.card .info{padding:18px}
+.card h3{margin:6px 0 8px}
+.tags{display:flex; gap:8px; flex-wrap:wrap}
+.tags span{font-size:12px; color:var(--muted); padding:6px 10px; border:1px solid var(--stroke); border-radius:999px; background:var(--bg-2)}
+.card-link{display:block; height:100%}
+.card.tilt{transform-style: preserve-3d}
+
+.marquee{overflow:hidden; border-top:1px solid var(--stroke); border-bottom:1px solid var(--stroke); margin-top:26px}
+.marquee .track{display:inline-block; padding:14px 0; white-space:nowrap; animation: slide 18s linear infinite; letter-spacing:.15em; color:var(--muted)}
+@keyframes slide{to{transform: translateX(-50%)}}
+
+/* Reel */
+.reel{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:18px}
+.clip{border:1px solid var(--stroke); border-radius:18px; overflow:hidden; background:var(--bg-2)}
+
+/* Testimonials */
+.testimonials{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:18px}
+.quote{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid var(--stroke); border-radius:18px; padding:18px}
+.quote blockquote{margin:0 0 8px 0; font-size:18px}
+
+/* About */
+.about{display:grid; grid-template-columns: 1.1fr .9fr; gap:24px}
+.badges{display:flex; gap:10px; flex-wrap:wrap; padding:0; margin:14px 0 0; list-style:none}
+.badges li{border:1px solid var(--stroke); padding:8px 12px; border-radius:999px; background:var(--bg-2)}
+.spec{display:flex; justify-content:space-between; gap:16px; border:1px solid var(--stroke); padding:12px 14px; border-radius:14px; background:var(--bg-2); margin-bottom:10px}
+.spec span{color:var(--muted)}
+
+/* Contact */
+.contact{
+  margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.contact label{display:grid; gap:6px; font-size:14px; color:var(--muted)}
+.contact input,.contact textarea{
+  background:var(--bg-2); color:var(--ink); border:1px solid var(--stroke); border-radius:14px; padding:12px 14px;
+}
+.contact textarea{resize:vertical}
+.actions{grid-column:1/-1; display:flex; gap:12px; align-items:center}
+
+/* Footer */
+.footer{padding:50px 0 70px; border-top:1px solid var(--stroke); background:linear-gradient(180deg, transparent, rgba(255,255,255,.03))}
+.foot-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.foot-left{display:flex; align-items:center; gap:10px}
+.foot-right{display:flex; gap:10px}
+
+/* Reveal on scroll */
+[data-reveal]{opacity:0; transform: translateY(16px); transition: transform .6s ease, opacity .6s ease}
+[data-reveal].in{opacity:1; transform:none}
+
+/* Responsive */
+@media (max-width: 1000px){
+  .about{grid-template-columns:1fr}
+  .reel{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 860px){
+  .work-grid .card{grid-column: span 12}
+  .hero{padding-top:70px}
+}
+@media (max-width: 640px){
+  .reel{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+}
+
+/* Accessibility & motion pref */
+:focus-visible{outline:2px solid var(--brand-2); outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+}

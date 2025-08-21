@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProjectTakker — Roblox UI Portfolio</title>
+  <meta name="description" content="ProjectTakker — EPIC Roblox UI / UX portfolio. Animations, case studies, systems, contact." />
+  <meta name="theme-color" content="#0a0b10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background FX -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="ProjectTakker home">
+        <span class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 1l4 3 5 2-1 5 2 5-5 2-5 4-5-4-5-2 2-5-1-5 5-2 4-3Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="26" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#7b5bff"/><stop offset="1" stop-color="#19e1ff"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-text">ProjectTakker</span>
+      </a>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#animations">Animations</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="cta">Contact</a>
+        <button id="themeBtn" class="theme" aria-pressed="false" aria-label="Toggle theme">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="eyebrow" data-reveal>Roblox UI • UX • Motion</div>
+      <h1 id="hero-h" class="h1" data-reveal>
+        UI that's <span class="glitch" aria-hidden="true">AMAZING</span><span class="sr-only">god-tier</span>
+      </h1>
+      <p class="lead" data-reveal>
+        I’m <strong>ProjectTakker</strong>. I design <em>clean, reactive, impossible‑to‑ignore</em> interfaces for Roblox experiences: menus, inventories, shops, settings, HUDs — the whole stack.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a href="#work" class="btn primary">See the work</a>
+        <a href="#contact" class="btn ghost">Start a project →</a>
+      </div>
+      <div class="hero-stats" role="list" data-reveal>
+        <div class="stat" role="listitem"><span>50M+</span><small>total plays touched</small></div>
+        <div class="stat" role="listitem"><span>120+</span><small>assets animated</small></div>
+        <div class="stat" role="listitem"><span>0 rage</span><small>dev‑friendly handoffs</small></div>
+      </div>
+    </div>
+    <div class="hero-showcase" aria-hidden="true">
+      <div class="orbit">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="orb orb-c"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section id="work" class="section" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h" class="h2" data-reveal>Featured Work</h2>
+        <p class="muted" data-reveal>Case studies with short, punchy write‑ups. Hover for motion — click for the full breakdown.</p>
+      </div>
+
+      <div class="work-grid">
+        <!-- Card 1 -->
+        <article class="card tilt" data-reveal>
+          <a class="card-link" href="#" aria-label="Open case study: Blade Arena UI">
+            <figure class="thumb">
+              <video autoplay muted loop playsinline poster="" aria-label="Blade Arena UI preview">
+                <source src="assets/blade-arena-preview.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <div class="info">
+              <h3>Blade Arena — Competitive HUD</h3>
+              <p>Minimal HUD, damage feedback, ultimate meter with charge VFX.</p>
+              <div class="tags"><span>HUD</span><span>Motion</span><span>Sound hooks</span></div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card tilt" data-reveal>
+          <a class="card-link" href="#" aria-label="Open case study: Neon Kart shop">
+            <figure class="thumb">
+              <img src="assets/neon-kart-shop.png" alt="Neon Kart in‑game shop UI mock" />
+            </figure>
+            <div class="info">
+              <h3>Neon Kart — In‑Game Shop</h3>
+              <p>UX for bundles, timers, soft/hard currency clarity, and upsell motion.</p>
+              <div class="tags"><span>Shop</span><span>A/B tests</span><span>Monetization</span></div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card tilt" data-reveal>
+          <a class="card-link" href="#" aria-label="Open case study: Quest Log & Map">
+            <figure class="thumb">
+              <img src="assets/quest-map.png" alt="Quest log and world map UI" />
+            </figure>
+            <div class="info">
+              <h3>Skylands — Quest Log + Map</h3>
+              <p>Readable at speed, sticky CTA, breadcrumb minimap, controller‑ready.</p>
+              <div class="tags"><span>UX</span><span>Controller</span><span>Accessibility</span></div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card tilt" data-reveal>
+          <a class="card-link" href="#" aria-label="Open case study: Inventory System">
+            <figure class="thumb">
+              <img src="assets/inventory.png" alt="Inventory grid with rarity glow" />
+            </figure>
+            <div class="info">
+              <h3>Rogue River — Inventory System</h3>
+              <p>Rarity glows, drag‑drop, compare stats, and keyboard shortcuts.</p>
+              <div class="tags"><span>Systems</span><span>Design tokens</span><span>States</span></div>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="track">MENUS • HUD • INVENTORY • SHOP • SETTINGS • QUESTS • BATTLEPASS • MODALS • TOOLTIPS •</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATIONS REEL -->
+  <section id="animations" class="section" aria-labelledby="anim-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="anim-h" class="h2" data-reveal>Animation Reel</h2>
+        <p class="muted" data-reveal>Micro‑interactions and UI transitions. Built with constraints in mind.</p>
+      </div>
+      <div class="reel">
+        <div class="clip" data-reveal>
+          <video autoplay muted loop playsinline poster="" aria-label="Button press micro‑interaction">
+            <source src="assets/btn-press.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="clip" data-reveal>
+          <video autoplay muted loop playsinline aria-label="Modal open transition">
+            <source src="assets/modal-open.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="clip" data-reveal>
+          <video autoplay muted loop playsinline aria-label="Card hover parallax">
+            <source src="assets/card-hover.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section" aria-labelledby="test-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="test-h" class="h2" data-reveal>People say stuff</h2>
+        <p class="muted" data-reveal>Short, real signal. No fluff.</p>
+      </div>
+      <div class="testimonials">
+        <figure class="quote" data-reveal>
+          <blockquote>“Takker delivered a shop UI that finally made our offers crystal. Revenue up, complaints down.”</blockquote>
+          <figcaption>— Lead Dev, Neon Kart</figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote>“Best handoff. Components, states, assets named perfectly. We shipped in days.”</blockquote>
+          <figcaption>— Studio Engineer, Rogue River</figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote>“Players actually <em>noticed</em> the polish. Our ratings climbed within a week.”</blockquote>
+          <figcaption>— Producer, Skylands</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div class="about-copy" data-reveal>
+        <h2 id="about-h" class="h2">About ProjectTakker</h2>
+        <p>I design for controllers, keyboards, and touch. I care about <strong>readability, feedback, and economy</strong> — every pixel should do a job. I build design systems so teams can move fast without breaking vibe.</p>
+        <ul class="badges">
+          <li>Design Systems</li>
+          <li>Roblox Constraints</li>
+          <li>Motion & Sound Hooks</li>
+          <li>Accessibility</li>
+        </ul>
+      </div>
+      <aside class="about-specs" data-reveal>
+        <div class="spec"><span>Tooling</span><b>Figma, After Effects, Blender, Lottie</b></div>
+        <div class="spec"><span>Dev‑ready</span><b>Components, tokens, states, docs</b></div>
+        <div class="spec"><span>Response time</span><b>&lt; 24h weekdays</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="contact-h" class="h2" data-reveal>Build something ridiculous</h2>
+        <p class="muted" data-reveal>Send context, constraints, and a link to your place — I’ll reply fast.</p>
+      </div>
+      <form class="contact" onsubmit="return window.handleContact(event)">
+        <label>Name <input name="name" required placeholder="Your Discord or name" /></label>
+        <label>Email <input type="email" name="email" required placeholder="you@studio.dev" /></label>
+        <label>Project <textarea name="message" rows="5" required placeholder="What UI? Deadlines? Links? Budget range?"></textarea></label>
+        <div class="actions">
+          <button class="btn primary" type="submit">Send</button>
+          <a class="btn ghost" href="mailto:hello@projecttakker.dev">Email me instead</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <div class="foot-left">
+        <span class="logo" aria-hidden="true"></span>
+        <strong>ProjectTakker</strong>
+        <span class="muted">© <span id="year"></span></span>
+      </div>
+      <div class="foot-right">
+        <a href="#top" class="btn small">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
